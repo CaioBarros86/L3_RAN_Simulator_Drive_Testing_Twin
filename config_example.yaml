@@ -1,0 +1,55 @@
+simulation:
+  random_seed: 20260619
+mobility:
+  timestamp_mode: speed_based
+  start_datetime: "2026-01-15T12:00:00+00:00"
+  average_speed_kmh: 40.0
+  sample_interval_seconds: 1.0
+  minimum_timestamp_step_ms: 1.0
+propagation:
+  model: cost231_hata
+  environment: urban
+  shadow_sigma_db: 4.0
+  shadow_correlation_distance_m: 50.0
+candidate_selection:
+  radius_km: 30.0
+  top_k: 16
+antenna:
+  horizontal_beamwidth_deg: 65.0
+  front_to_back_ratio_db: 25.0
+events:
+  a1_threshold_dbm: -95.0
+  a2_threshold_dbm: -100.0
+  a3_margin_db: 3.0
+  a4_threshold_dbm: -96.0
+  a4_action: handover
+  minimum_access_rsrp_dbm: -116.0
+  minimum_connected_rsrp_dbm: -120.0
+  coverage_loss_confirmation_points: 2
+  rrc_reestablishment_min_rsrp_dbm: -112.0
+  rrc_reestablishment_enabled: true
+radio_metrics:
+  noise_figure_db: 7.0
+  ue_pmax_dbm: 23.0
+  ue_power_p0_dbm: -80.0
+  ue_power_alpha: 0.8
+performance:
+  bandwidth_mhz: 20.0
+  resource_availability: 0.75
+  protocol_efficiency: 0.75
+  base_latency_ms: 25.0
+  mimo_factor: 1.0
+dynamics:
+  handover_interruption_points: 1
+  recovery_distance_m: 50.0
+  recovery_min_factor: 0.30
+fault_selection:
+  mode: specific
+  selected_faults:
+    - volte_drop
+services:
+  ftp_download_size_gb: 100.0
+  ftp_upload_size_gb: 1.0
+  volte_recovery_points: 6
+fault_planning:
+  minimum_natural_susceptibility: 0.35

@@ -1,0 +1,33 @@
+LTE_FAULTS = {
+    "attach_reject": {"label": "Attach Reject", "family": "access", "requires": ["connected_opportunity"]},
+    "service_request_failure": {"label": "Service Request Failure", "family": "access", "requires": ["connected_opportunity"]},
+    "tau_reject": {"label": "TAU Reject", "family": "access", "requires": ["tac_change"]},
+    "rrc_setup_failure": {"label": "RRC Setup Failure", "family": "access", "requires": ["access_opportunity"]},
+    "rrc_reestablishment_failure": {"label": "RRC Reestablishment Failure", "family": "access", "requires": ["coverage_loss"]},
+    "handover_failure": {"label": "Handover Failure", "family": "mobility", "requires": ["handover_opportunity"]},
+    "handover_ping_pong": {"label": "Handover Ping-Pong", "family": "mobility", "requires": ["overlap_opportunity"]},
+    "radio_link_failure": {"label": "Radio Link Failure", "family": "mobility", "requires": ["weak_coverage"]},
+    "missing_neighbor": {"label": "Missing Neighbor", "family": "mobility", "requires": ["handover_opportunity"]},
+    "target_degraded": {"label": "Target Degradado", "family": "mobility", "requires": ["handover_opportunity"]},
+    "volte_call_setup_failure": {"label": "VoLTE Call Setup Failure", "family": "service", "requires": ["connected_opportunity"]},
+    "volte_drop": {"label": "VoLTE Drop", "family": "service", "requires": ["connected_opportunity"]},
+    "sip_signaling_failure": {"label": "SIP Signaling Failure", "family": "service", "requires": ["connected_opportunity"]},
+    "low_throughput_dl": {"label": "Low Throughput DL", "family": "performance", "requires": ["connected_segment"]},
+    "low_throughput_ul": {"label": "Low Throughput UL", "family": "performance", "requires": ["connected_segment"]},
+    "high_latency": {"label": "High Latency / Ping", "family": "performance", "requires": ["connected_segment"]},
+    "congestion": {"label": "Congestionamento", "family": "performance", "requires": ["connected_segment"]},
+    "core_ran_interaction": {"label": "Interação Core/RAN", "family": "configuration", "requires": ["connected_segment"]},
+    "data_corruption_1111": {"label": "Dados Corrompidos (1111)", "family": "data", "requires": ["any_segment"]},
+    "rrc_reconfiguration_failure": {"label": "RRC Reconfiguration Failure", "family": "configuration", "requires": ["handover_opportunity"]},
+}
+
+COMBO_COMPATIBILITY = {
+    "congestion": {"low_throughput_dl", "low_throughput_ul", "high_latency", "service_request_failure"},
+    "missing_neighbor": {"handover_failure", "radio_link_failure", "volte_drop"},
+    "target_degraded": {"handover_failure", "volte_drop"},
+    "core_ran_interaction": {"attach_reject", "service_request_failure", "high_latency"},
+    "handover_failure": {"radio_link_failure", "rrc_reestablishment_failure", "volte_drop"},
+    "radio_link_failure": {"rrc_reestablishment_failure", "volte_drop"},
+    "sip_signaling_failure": {"volte_call_setup_failure", "volte_drop"},
+    "data_corruption_1111": set(LTE_FAULTS),
+}

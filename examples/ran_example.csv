@@ -1,0 +1,5 @@
+EnodebID,ID Célula,Cell Key,Latitude Decimal,Longitude Decimal,Azimute,Tilt Eletrico,Tilt Mecanico,Altura,DlEarfcn,PCI,Reference Power dBm,Ganho Antena,Perda Cabo,TAC
+1001,1,SITE_1,1.049,1.919,45,4,0,35,1300,101,30,15,2,10
+1002,2,SITE_2,1.042,1.908,225,4,0,35,1300,102,30,15,2,10
+1003,3,SITE_3,1.035,1.897,225,4,0,35,1300,103,30,15,2,20
+1004,4,SITE_4,1.055,1.905,315,4,0,35,1300,104,30,15,2,20
