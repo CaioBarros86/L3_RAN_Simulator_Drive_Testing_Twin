@@ -1,0 +1,6 @@
+customtkinter>=5.2
+polars>=1.0
+numpy>=1.26
+scipy>=1.11
+PyYAML>=6.0
+fastexcel>=0.11
