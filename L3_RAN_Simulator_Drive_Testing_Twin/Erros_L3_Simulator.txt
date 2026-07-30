@@ -1,0 +1,50 @@
+1. Falhas de Acesso e Estabelecimento de Chamada (Accessibility)
+Falhas que impedem o usuário de iniciar uma sessão de dados ou chamada.
+
+Falha no Arquivo	Contexto e Causa Raiz (para simulação)
+Attach Reject	Falha no procedimento de attach do UE à rede. Causas: falha de autenticação, MME congestionado ou com problemas, ou configuração de rede incorreta.
+Service Request Failure	Falha ao tentar estabelecer um bearer de dados (ex: para navegar na internet). Causas: falta de recursos de rádio, core network (CN) sobrecarregada ou UE em estado de sinal fraco.
+TAU Reject	Falha no Tracking Area Update. Causas: MME não responde, falha de autenticação ou UE se movendo para uma área com configuração errada de TAC (Tracking Area Code).
+RRC Setup Failure	Falha no estabelecimento da conexão RRC. Causas: timer T300 expira (UE não recebe RRCSetup), má qualidade de RF (baixo RSRP/SINR) ou estação (eNB/gNB) sem recursos.
+RRC Reestablishment Failure	Falha na tentativa de restabelecer a conexão RRC após uma perda de sincronia. Causas: falha na verificação de integridade, problemas de handover ou falha de radio link.
+PDU Session Establishment Failure (5G)	Falha ao estabelecer uma sessão PDU em 5G. Causas: falha na autenticação, recursos de rede insuficientes ou configuração de QoS (5QI) inválida.
+Registration Failure (5G SA)	Falha no procedimento de registro do UE na rede 5G SA. Causas: falha na autenticação 5G-AKA, problemas com a identidade do UE (SUCI/GUTI) ou rede com suporte inadequado para network slicing.
+
+2. Falhas de Mobilidade (Mobility)
+Falhas durante a movimentação do usuário, que podem resultar em queda de chamada ou interrupção de dados.
+
+Falha no Arquivo	Contexto e Causa Raiz (para simulação)
+Handover Failure	Falha genérica no handover. Causas: RACH falha na célula alvo, timeout do timer T304, ou falha na interface X2/Xn.
+Handover Ping-Pong	Múltiplas trocas de handover entre duas células em curto espaço de tempo. Causas: parâmetros de handover (histerese, timeToTrigger) mal configurados ou cobertura sobreposta entre células.
+Radio Link Failure (RLF)	O UE perde a conexão com a célula servidora. Causas: timers T310 ou T312 expiram, devido a perda de sincronia por má cobertura ou interferência.
+SCG Failure (5G NSA)	Falha no Secondary Cell Group em redes 5G NSA (EN-DC). Causas: falha na adição do PSCell (synchReconfigFailureSCG), cobertura NR fraca, ou falha de sincronização.
+Falha por Missing Neighbor	O UE não encontra uma célula vizinha para handover. Causas: célula vizinha não configurada na lista de adjacências da estação servidora, ou parâmetros de medição (ex: offset) muito restritivos.
+Falha por Target Degradado	O handover falha porque a célula alvo não tem recursos. Causas: célula alvo com capacidade máxima de usuários, falta de licenças de software ou exaustão de recursos de banda base.
+Inter-RAT Handover Failure	Falha em handover entre tecnologias (ex: 4G para 3G/2G). Causas: célula alvo com problemas de configuração, falha na sincronia de camada 1 (L1) ou falta de recursos.
+
+3. Falhas de Sessão e Serviço (Service Continuity)
+Falhas que afetam a continuidade de serviços específicos, como chamadas VoLTE.
+
+Falha no Arquivo	Contexto e Causa Raiz (para simulação)
+VoLTE Call Setup Failure	Falha no estabelecimento de uma chamada VoLTE. Causas: falha no estabelecimento do bearer GBR (QCI=1), problemas de sinalização SIP (ex: SIP 503 Service Unavailable) ou falta de cobertura IMS.
+VoLTE Drop	Queda de uma chamada VoLTE em andamento. Causas: handover mal-sucedido, falha de radio link, problemas de sinalização SIP ou falha na transição para SRVCC (quando necessário).
+EPS Fallback Failure (5G)	Falha no procedimento que redireciona uma chamada VoNR para 4G. Causas: comando de fallback enviado muito tarde, falha na medição B1 (LTE não está pronta), ou configuração incorreta de parâmetros.
+SIP Signaling Failure	Falhas nas mensagens de sinalização SIP durante o setup ou durante a chamada. Causas: perda de pacotes, alto retardo ou problemas no IMS core.
+
+4. Falhas de Desempenho (Performance)
+Falhas que não interrompem o serviço, mas degradam a experiência do usuário.
+
+Falha no Arquivo	Contexto e Causa Raiz (para simulação)
+Low Throughput (DL/UL)	Throughput de dados muito abaixo do esperado. Causas: baixo CQI, alta taxa de erro de bloco (BLER), interferência no uplink, ou falta de recursos (PRBs).
+High Latency / Ping	Atraso elevado nas comunicações. Causas: retransmissões HARQ excessivas, problemas de roteamento no core, ou congestionamento na interface S1.
+Falha por Congestionamento	Degradação de serviço devido a alta carga de usuários. Causas: número máximo de usuários RRC conectados excedido, ou exaustão de recursos de canais de controle (PDCCH/PUCCH).
+
+5. Falhas de Equipamento, Configuração e Dados
+Falhas que indicam problemas com o equipamento de teste, a configuração da rede ou corrupção de dados.
+
+Falha no Arquivo	Contexto e Causa Raiz (para simulação)
+Falha por Interação Core/RAN	Problemas de comunicação entre a estação rádio (RAN) e o core network (CN). Causas: alta taxa de erro na interface S1, atraso excessivo, ou falha na sinalização.
+Dados Corrompidos ('1111')	Valores de medição (ex: RSRP) aparecem como '1111'. Causas: limitação do chipset do UE ou problema de mapping de dados no equipamento de teste.
+UE Capability Mismatch	Falha devido a incompatibilidade de capacidade do UE. Exemplo: handover 4G-5G falha porque o UE não suporta uma banda ou feature necessária.
+RRC Reconfiguration Failure	Falha ao aplicar uma nova configuração RRC. Causas: mensagem de reconfiguração com parâmetros não compreendidos ou erro de protocolo.
+SCG Integrity Check Failure	Falha na verificação de integridade da mensagem de reconfiguração SCG. Causas: problemas de segurança ou configuração incorreta.

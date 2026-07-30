@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+*.pem
+*.key
+credentials*.json
+secrets*.json
+data/
+input/
+output/
+outputs/
+logs/
+*.csv
+*.parquet
+*.xlsx
+*.xls
+
+# Versioned public ZIPs are allowed only after archive-level review.
